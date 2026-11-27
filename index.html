@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIW / EB-1A 批准案例对比：你的引用数排第几</title>
+<meta name="description" content="输入类别、引用数和文章数，看你在 4,661 个 NIW / EB-1A / EB-1B 批准案例里排在什么位置。">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --panel:#f5f4f1; --ink:#161616; --ink2:#5c5c5c; --ink3:#767676;
+  --line:#e2e0db; --accent:#d42c22; --bar:#c2c0bb; --bar-on:#161616;
+  --warnbg:#fbefd9; --warn:#7a4b00;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#151515; --panel:#202020; --ink:#f0f0f0; --ink2:#b4b4b4; --ink3:#9a9a9a;
+    --line:#333333; --accent:#ff7466; --bar:#5a5a5a; --bar-on:#f0f0f0;
+    --warnbg:#3a2c10; --warn:#f0c574;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800}
+.kicker{font-size:14px;color:var(--ink3);margin:0 0 10px;font-weight:600}
+.rule{width:56px;height:6px;background:var(--accent);margin:16px 0 18px}
+.lede{color:var(--ink2);margin:0 0 22px}
+.num{font-variant-numeric:tabular-nums}
+form{background:var(--panel);padding:18px 16px;border-radius:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row + .row{margin-top:12px}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 130px;min-width:0}
+.field label{font-size:13px;color:var(--ink2);font-weight:600}
+select,input[type=number]{font:inherit;font-size:17px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--ink3);margin:10px 0 0}
+section{margin-top:26px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border-radius:14px;padding:16px;min-width:0}
+.tile.wide{grid-column:1 / -1}
+.tile .lab{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.tile .big{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin:0}
+.tile .big small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:4px}
+.tile .sub{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.meter{position:relative;height:14px;background:var(--bar);border-radius:7px;margin:14px 0 6px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--bar-on);border-radius:7px 0 0 7px}
+.meterlab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:10px}
+.facts div b{display:block;font-size:24px;line-height:1.2;font-weight:800}
+.facts div span{font-size:13px;color:var(--ink2)}
+.note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+.callout{background:var(--warnbg);color:var(--warn);padding:12px 14px;border-radius:12px;font-size:14px;margin-top:12px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:190px;border-bottom:1.5px solid var(--ink3);padding-top:30px}
+.chart button{flex:1 1 0;min-width:0;border:0;padding:0;margin:0;background:var(--bar);border-radius:4px 4px 0 0;cursor:pointer;position:relative}
+.chart button.me{background:var(--bar-on)}
+.chart button:hover,.chart button:focus-visible{background:var(--accent);outline:none}
+.chart .melab{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--ink);padding-bottom:2px;pointer-events:none}
+.xlab{display:flex;gap:2px;font-size:11.5px;color:var(--ink3);margin-top:4px}
+.xlab span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap}
+.readout{font-size:14px;margin:10px 0 0;min-height:22px;font-weight:600}
+ul.plain{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:14.5px}
+ul.plain li{margin-bottom:6px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+a{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none !important}
+@media (max-width:380px){.tile .big{font-size:34px} h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">NIW · EB-1A · EB-1B · 4,661 个批准案例</p>
+  <h1>你的引用数，在批下来的人里排第几？</h1>
+  <div class="rule"></div>
+  <p class="lede">输入类别、引用数和文章数，和 2026 年 2 月底到 11 月底公开的 4,661 个 I-140 批准案例比一比。</p>
+
+  <form id="f" onsubmit="return false">
+    <div class="row">
+      <div class="field"><label for="cat">类别</label>
+        <select id="cat"><option value="N">NIW</option><option value="A">EB-1A</option><option value="B">EB-1B</option></select></div>
+      <div class="field"><label for="grp">和谁比</label>
+        <select id="grp"><option value="A">全部批准案例</option><option value="C">只看中国出生的</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="c">引用数</label>
+        <input id="c" type="number" inputmode="numeric" min="0" value="120"></div>
+      <div class="field"><label for="p">文章数（可不填）</label>
+        <input id="p" type="number" inputmode="numeric" min="0" placeholder="8"></div>
+    </div>
+    <p class="hint">全部在你的浏览器里算，不上传、不保存任何信息。</p>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section>
+    <h2>批准案例的引用数分布</h2>
+    <p class="note" style="margin-top:0" id="chartnote"></p>
+    <div class="chart" id="chart" role="group" aria-label="批准案例按引用数分档的数量"></div>
+    <div class="xlab" id="xlab" aria-hidden="true"></div>
+    <p class="readout num" id="readout"></p>
+  </section>
+
+  <section>
+    <h2>这些数怎么来的</h2>
+    <ul class="plain">
+      <li><b>只有批下来的案例，没有被拒的。</b>所以这里看到的是“批准的人长什么样”，算不出通过率。排在后面不等于批不了，排在前面也不等于一定批。</li>
+      <li><b>数据源</b>：自己写爬虫抓的网上和论坛的公开数据。2026-02-26 到 2026-11-26 的批准案例摘要，共 4,661 个（NIW 4,094、EB-1A 477、EB-1B 89），逐条解析出类别、引用数、文章数、学位、出生国、推荐信数量这些字段。样本来源比较集中，都是律所代理的案例，推荐信和 RFE 这些比例跟律所的做法有关，不代表所有申请人。</li>
+      <li><b>引用数和文章数</b>是递交时的数字。排位用百分位估算，会有一两个百分点的出入。</li>
+      <li><b>“RFE 后才批”</b>：这一档批准案例里，先收到 RFE 或 NOID、回复后才批的比例。早几个月公布的 RFE 案例偏少，实际比例可能更高。</li>
+      <li><b>“没交推荐信”</b>：递交时一封推荐信都没有的比例（testimonial 信不算）。</li>
+      <li>EB-1B 只有 89 个案例，“只看中国出生的”样本太少，没有单独做。</li>
+    </ul>
+    <p class="note">这是个人整理的公开数据，不是法律意见。要不要递、怎么递，请找移民律师。</p>
+  </section>
+
+  <footer>
+    <p>小红书 @波士顿阿漂 · 排期排队工具：<a href="../eb1-china-queue/">EB-1</a> · <a href="../eb2-china-queue/">EB-2</a> · <a href="../eb3-china-queue/">EB-3</a></p>
+  </footer>
+</main>
+<script>
+const D = {"q":{"NAc":[0,9,14,16,18,19,21,23,25,26,27,29,31,32,34,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,68,70,73,76,79,82,85,88,92,95,100,104,107,111,115,119,123,127,131,136,141,146,152,156,162,168,172,178,184,189,198,205,212,219,228,237,248,262,271,283,294,305,320,332,341,355,369,390,411,428,449,474,504,538,572,601,643,680,723,789,856,930,1019,1106,1236,1458,1706,2454,4260,57498],"NCc":[4,17,20,22,25,28,30,32,33,35,38,40,42,45,47,49,52,55,57,58,61,64,67,70,73,76,78,80,83,85,88,93,97,101,104,109,112,116,119,123,125,128,132,135,142,146,150,153,157,160,166,172,176,181,186,194,201,206,212,222,231,240,250,262,270,278,289,303,313,324,332,339,355,367,381,406,425,439,450,480,515,544,558,587,621,651,680,714,755,801,848,888,947,1038,1141,1410,1505,1705,2515,3525,57498],"AAc":[0,59,119,138,155,166,177,190,204,230,239,244,259,280,289,300,310,318,335,343,352,364,387,400,411,421,435,450,466,475,482,493,500,513,519,531,545,568,575,589,599,604,617,633,649,667,684,706,730,744,761,779,790,808,814,840,853,871,893,911,942,958,983,999,1025,1080,1117,1178,1191,1231,1266,1304,1319,1387,1468,1495,1517,1609,1655,1698,1744,1841,1928,1984,2010,2076,2114,2322,2422,2625,2715,2944,3177,3397,3888,4185,5387,6131,12612,17335,43467],"ACc":[32,128,138,158,164,179,186,220,238,241,244,254,273,288,296,305,309,318,334,352,374,388,401,416,421,442,450,456,475,482,493,506,509,514,525,536,549,552,570,578,596,599,604,632,633,649,659,689,706,723,734,746,761,765,790,809,814,840,853,879,887,907,911,952,968,986,1025,1080,1125,1146,1191,1230,1273,1316,1328,1379,1400,1484,1495,1516,1558,1597,1686,1698,1737,1802,1942,2074,2126,2418,2422,2715,2989,3177,3676,3888,4850,5387,5790,12802,35629],"BAc":[1,35,47,51,51,59,61,61,64,68,69,75,75,76,77,80,80,90,91,94,94,97,107,107,111,116,119,119,120,120,121,131,136,148,153,153,163,171,175,181,181,182,188,188,188,192,194,202,205,205,208,208,211,212,212,234,241,245,245,253,262,273,278,322,325,353,353,362,387,392,417,421,421,421,421,427,446,472,482,491,541,541,625,709,710,715,781,797,1183,1183,1370,1879,2114,2385,2396,3402,3742,3742,3831,3962,4015],"NAp":[1,2,2,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,8,8,8,8,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,12,12,12,12,13,13,13,13,14,14,15,15,15,16,16,16,17,17,18,18,19,20,20,21,22,22,23,24,25,27,28,30,32,36,39,42,49,61,88,1124],"NCp":[1,2,3,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,12,12,12,12,12,13,13,13,14,14,14,14,15,15,15,16,16,17,17,18,18,19,19,20,21,22,23,24,25,27,29,32,35,41,49,439],"AAp":[0,2,3,6,7,7,7,8,8,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,12,12,12,13,13,13,13,13,14,14,14,14,14,15,15,15,15,16,16,16,16,16,17,17,17,18,18,18,19,19,19,19,19,20,20,21,21,22,22,23,23,23,24,24,25,25,26,26,27,27,29,30,30,31,31,33,34,34,35,37,38,40,42,43,45,47,50,52,54,57,63,66,72,78,109,142,228],"ACp":[3,5,6,7,7,8,8,8,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,11,11,12,12,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,16,16,16,16,17,17,17,18,18,18,19,19,19,19,19,19,20,20,20,20,21,21,22,22,23,23,23,23,24,24,25,26,27,27,29,29,30,31,31,32,33,34,34,35,36,38,40,42,45,45,47,50,54,64,73,74,112],"BAp":[1,1,1,1,1,2,2,3,3,3,3,3,3,3,4,4,5,6,6,6,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,13,13,14,14,14,14,15,15,16,16,16,16,17,17,17,17,17,17,17,18,18,19,21,22,22,24,24,24,24,25,25,26,29,32,32,60,80,83]},"bands":{"NA":[[46,15,33,74,4],[275,33,26,78,5],[581,27,29,81,6],[773,26,31,81,7],[831,25,45,82,9],[876,22,49,85,13],[411,19,53,85,18],[186,17,51,84,24],[107,15,57,83,33]],"NC":[[2,0,50,50,3],[33,39,32,91,4],[110,24,25,87,5],[164,35,34,80,7],[223,29,49,83,8],[227,27,45,89,12],[124,14,57,90,16],[45,11,44,89,18],[26,23,60,81,23]],"AA":[[6,67,0,33,6],[31,68,0,84,10],[33,58,0,88,14],[79,65,4,89,15],[146,55,3,91,19],[95,51,0,89,23],[58,48,5,83,30],[20,45,5,85,35]],"AC":[[1,0,0,100,6],[17,82,0,88,9],[20,65,0,95,14],[42,64,2,93,15],[89,52,1,93,18],[54,44,0,91,20],[26,38,0,96,28],[9,44,11,100,34]],"BA":[[3,33,0,100,3],[16,38,0,100,10],[22,36,5,91,11],[29,21,4,90,11],[7,14,0,86,11],[11,27,9,91,24]]},"edges":{"N":[0,10,25,50,100,200,500,1000,2000],"A":[0,100,200,300,500,1000,2000,5000],"B":[0,50,100,200,500,1000]},"n":{"NA":4094,"NC":956,"AA":477,"AC":258,"BA":89}};
+const CATNAME = {N:'NIW', A:'EB-1A', B:'EB-1B'};
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+
+function key(){
+  const c = $('cat').value;
+  let g = $('grp').value;
+  if (c === 'B') g = 'A';
+  return c + g;
+}
+// share of cases strictly below v, from 101 quantiles
+function below(q, v){
+  if (v <= q[0]) return 0;
+  if (v > q[100]) return 100;
+  let p0 = 0;
+  while (p0 <= 100 && q[p0] < v) p0++;
+  const lo = q[p0-1], hi = q[p0];
+  return (p0 - 1) + (hi > lo ? (v - lo) / (hi - lo) : 1);
+}
+function pctText(x){
+  if (x < 1) return '不到 1';
+  if (x > 99) return '超过 99';
+  return String(Math.round(x));
+}
+function bandIndex(edges, v){
+  let i = 0;
+  for (let k = 0; k < edges.length; k++) if (v >= edges[k]) i = k;
+  return i;
+}
+function bandLabel(edges, i){
+  return i === edges.length - 1 ? fmt(edges[i]) + ' 以上' : fmt(edges[i]) + '–' + fmt(edges[i+1] - 1);
+}
+function shortLabel(edges, i){
+  const e = edges[i];
+  const s = e >= 1000 ? (e / 1000) + 'k' : String(e);
+  return i === 0 ? '<' + (edges[1] >= 1000 ? edges[1]/1000 + 'k' : edges[1]) : s + '+';
+}
+
+function render(){
+  const cat = $('cat').value;
+  const grpSel = $('grp');
+  grpSel.disabled = cat === 'B';
+  if (cat === 'B') grpSel.value = 'A';
+  const k = key();
+  const who = (k[1] === 'C' ? '中国出生的 ' : '') + CATNAME[cat];
+  const edges = D.edges[cat];
+  const bands = D.bands[k];
+  const total = bands.reduce((a, b) => a + b[0], 0);
+  const cRaw = $('c').value.trim(), pRaw = $('p').value.trim();
+  const c = cRaw === '' ? null : Math.max(0, Math.floor(+cRaw));
+  const p = pRaw === '' ? null : Math.max(0, Math.floor(+pRaw));
+  const out = $('out');
+  let me = -1;
+
+  if (c === null || isNaN(c)) {
+    out.innerHTML = '<p class="note">填上引用数就能看到结果。</p>';
+  } else {
+    const cb = below(D.q[k + 'c'], c);
+    me = bandIndex(edges, c);
+    const b = bands[me];
+    let h = '<div class="tiles">';
+    h += '<div class="tile' + (p === null ? ' wide' : '') + '"><p class="lab">批下来的 ' + who + ' 里，引用比你少的占</p>'
+       + '<p class="big num">' + pctText(cb) + '<small>%</small></p>'
+       + '<p class="sub">对比 ' + fmt(D.n[k]) + ' 个批准案例</p></div>';
+    if (p !== null && !isNaN(p)) {
+      const pb = below(D.q[k + 'p'], p);
+      h += '<div class="tile"><p class="lab">文章数比你少的占</p>'
+         + '<p class="big num">' + pctText(pb) + '<small>%</small></p>'
+         + '<p class="sub">文章数中位数 ' + D.q[k + 'p'][50] + ' 篇</p></div>';
+    }
+    h += '<div class="tile wide"><p class="lab">按引用数排，你在批准案例里的位置</p>'
+       + '<div class="meter" role="img" aria-label="引用数百分位约 ' + Math.round(cb) + '"><i style="width:' + Math.max(1.5, Math.min(100, cb)).toFixed(1) + '%"></i></div>'
+       + '<div class="meterlab"><span>引用最少</span><span>中位数 ' + fmt(D.q[k + 'c'][50]) + '</span><span>引用最多</span></div></div>';
+    h += '<div class="tile wide"><p class="lab">和你同一档（引用 ' + bandLabel(edges, me) + '）批下来的 ' + who + '</p>'
+       + '<div class="facts num">'
+       + '<div><b>' + fmt(b[0]) + ' 个</b><span>占全部的 ' + Math.round(100 * b[0] / total) + '%</span></div>'
+       + '<div><b>' + b[1] + '%</b><span>是 RFE 后才批的</span></div>'
+       + '<div><b>' + b[2] + '%</b><span>没交推荐信</span></div>'
+       + '<div><b>' + b[4] + ' 篇</b><span>文章数中位数（PhD 占 ' + b[3] + '%）</span></div>'
+       + '</div>'
+       + (b[0] < 30 ? '<p class="sub">这一档只有 ' + b[0] + ' 个案例，比例只能当参考。</p>' : '')
+       + '</div></div>';
+    h += '<p class="callout"><b>这里只有批下来的案例。</b>它告诉你批准的人大概是什么水平，不代表通过率。引用少也有人批，引用多也有人收 RFE，案子怎么论证同样重要。</p>';
+    out.innerHTML = h;
+  }
+  drawChart(k, cat, me, who);
+}
+
+function drawChart(k, cat, me, who){
+  const edges = D.edges[cat], bands = D.bands[k];
+  const total = bands.reduce((a, b) => a + b[0], 0);
+  const max = Math.max(...bands.map(b => b[0]));
+  const chart = $('chart'), xlab = $('xlab'), ro = $('readout');
+  $('chartnote').textContent = '批下来的 ' + who + '，按递交时的引用数分档。点柱子看数字。';
+  chart.innerHTML = ''; xlab.innerHTML = '';
+  const say = i => { ro.textContent = '引用 ' + bandLabel(edges, i) + '：' + fmt(bands[i][0]) + ' 个，占 ' + Math.round(100 * bands[i][0] / total) + '%'; };
+  bands.forEach((b, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.style.height = Math.max(2, 100 * b[0] / max) + '%';
+    btn.setAttribute('aria-label', '引用 ' + bandLabel(edges, i) + '，' + b[0] + ' 个');
+    if (i === me) { btn.className = 'me'; btn.innerHTML = '<span class="melab">你</span>'; }
+    btn.addEventListener('click', () => say(i));
+    btn.addEventListener('mouseenter', () => say(i));
+    chart.appendChild(btn);
+    const s = document.createElement('span'); s.textContent = shortLabel(edges, i); xlab.appendChild(s);
+  });
+  if (me >= 0) say(me); else ro.textContent = '';
+}
+
+['cat','grp','c','p'].forEach(id => { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+render();
+</script>
+</body>
+</html>
