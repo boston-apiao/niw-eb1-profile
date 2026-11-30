@@ -97,7 +97,7 @@ a{color:var(--ink);text-underline-offset:3px}
       <div class="field"><label for="c">引用数</label>
         <input id="c" type="number" inputmode="numeric" min="0" value="120"></div>
       <div class="field"><label for="p">文章数</label>
-        <input id="p" type="number" inputmode="numeric" min="0" placeholder="8"></div>
+        <input id="p" type="number" inputmode="numeric" min="0" value="8"></div>
     </div>
     <div id="gate" hidden>
       <p class="gatehd">填邮箱解锁，看你在同专业里排第几</p>
@@ -294,6 +294,7 @@ function drawChart(k, cat, me, who, p){
   $('chartnote2').textContent = '批下来的 ' + who + '，按递交时的文章数分档。点柱子看数字。';
   drawBars(['chart2','xlab2','readout2'], pb, pme, null, i => i === 0 ? '<' + pe[1] : pe[i] + '+',
     i => '文章 ' + plab(i) + '：' + (pb[i] < 1 ? '不到 1%' : '约占 ' + pb[i] + '%'));
+  if (pme < 0) $('readout2').textContent = '填上文章数，图上会标出你在哪一档。';
 }
 
 ['cat','fld','c','p'].forEach(id => { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
