@@ -100,7 +100,7 @@ a{color:var(--ink);text-underline-offset:3px}
         <input id="p" type="number" inputmode="numeric" min="0" value="8"></div>
     </div>
     <div id="gate" hidden>
-      <p class="gatehd">填邮箱解锁，看你在同专业里排第几</p>
+      <p class="gatehd">填邮箱，解锁本专业的排位</p>
       <div class="row">
         <div class="field" style="flex:2 1 190px"><label for="em">邮箱</label>
           <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
@@ -220,7 +220,7 @@ function render(){
     me = bandIndex(edges, c);
     const b = bands[me];
     let h = '';
-    if (locked) h += '<div class="tile wide lockt" style="margin-bottom:12px"><p class="lab">在「' + FN[fld] + '」的 ' + CATNAME[cat] + ' 里排第几</p><p class="lockmsg">已锁定。在上面填邮箱解锁。下面先给你全部专业的结果。</p></div>';
+    if (locked) h += '<div class="tile wide lockt" style="margin-bottom:12px"><p class="lab">目前显示的是全部专业的结果</p><p class="lockmsg">在上面填邮箱，解锁「' + FN[fld] + '」专业内的排位。</p></div>';
     if (fallback) h += '<p class="callout" style="margin:0 0 12px">' + (cat === 'B' ? 'EB-1B 一共只有 89 个批准案例，不分专业，' : FN[fld] + '的 ' + CATNAME[cat] + ' 批准案例不到 30 个，分不出来，') + '下面按全部专业算。</p>';
     h += '<div class="tiles">';
     h += '<div class="tile' + (p === null ? ' wide' : '') + '"><p class="lab">批下来的 ' + who + ' 里，引用比你少的占</p>'
