@@ -157,6 +157,7 @@ try { unlocked = localStorage.getItem('nep_unlocked') === '1'; } catch (e) {}
 
 if (D.f) {
   const o = document.createElement('option'); o.value = 'F'; o.textContent = '同专业的'; $('grp').appendChild(o);
+  $('grp').value = 'F';
   FORDER.forEach(k => { const e = document.createElement('option'); e.value = k; e.textContent = FN[k]; $('fld').appendChild(e); });
 }
 // share of cases strictly below v, from evenly spaced quantiles (0..100%)
