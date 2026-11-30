@@ -37,7 +37,9 @@ form{background:var(--panel);padding:18px 16px;border-radius:14px}
 .row + .row{margin-top:12px}
 #gate .row{margin-top:0}
 .lockt{border:1.5px dashed var(--ink3);background:transparent}
-.lockt .lockmsg{margin:4px 0 0;font-weight:700}
+.lockt .lab{font-size:17px;font-weight:800;color:var(--ink)}
+.lockt .lockmsg{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+#gate,#out2{margin-top:12px}
 .field{display:flex;flex-direction:column;gap:4px;flex:1 1 130px;min-width:0}
 .field label{font-size:13px;color:var(--ink2);font-weight:600}
 select,input[type=number],input[type=email]{font:inherit;font-size:17px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;
@@ -99,20 +101,22 @@ a{color:var(--ink);text-underline-offset:3px}
       <div class="field"><label for="p">文章数</label>
         <input id="p" type="number" inputmode="numeric" min="0" value="8"></div>
     </div>
-    <div id="gate" hidden>
-      <p class="gatehd">填邮箱，解锁本专业的排位</p>
-      <div class="row">
-        <div class="field" style="flex:2 1 190px"><label for="em">邮箱</label>
-          <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
-        <div class="field" style="flex:1 1 100px;justify-content:flex-end"><button type="button" id="unlock">解锁</button></div>
-      </div>
-      <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-      <p class="hint" id="gatemsg">邮箱和你选的专业会保存，用来在有新数据时通知你。不会给别人，随时可以退订。</p>
-    </div>
     <p class="hint">引用数和文章数只在你的浏览器里算，不上传。</p>
   </form>
 
   <section id="out" aria-live="polite"></section>
+  <div id="gate" class="tile lockt" hidden>
+    <p class="lab" id="gt1"></p>
+    <p class="lockmsg" id="gt2"></p>
+    <div class="row" style="margin-top:12px">
+      <div class="field" style="flex:2 1 190px"><label for="em">邮箱</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field" style="flex:1 1 100px;justify-content:flex-end"><button type="button" id="unlock">解锁</button></div>
+    </div>
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <p class="hint" id="gatemsg">填邮箱解锁本专业的排位。邮箱和所选专业会保存，用来在有新数据时通知你，不会给别人，随时可以退订。</p>
+  </div>
+  <div id="out2"></div>
 
   <section>
     <h2>批准案例的引用数分布</h2>
@@ -199,7 +203,6 @@ function render(){
   const locked = !!avail && !unlocked;
   const fd = unlocked ? avail : null;
   const fallback = !avail;
-  $('gate').hidden = !locked;
   const k = cat + 'A';
   const qc = fd ? fd.c : D.q[k + 'c'], qp = fd ? fd.p : D.q[k + 'p'];
   const nAll = fd ? fd.n : D.n[k];
@@ -210,17 +213,18 @@ function render(){
   const cRaw = $('c').value.trim(), pRaw = $('p').value.trim();
   const c = cRaw === '' ? null : Math.max(0, Math.floor(+cRaw));
   const p = pRaw === '' ? null : Math.max(0, Math.floor(+pRaw));
-  const out = $('out');
+  const out = $('out'), out2 = $('out2'), gate = $('gate');
   let me = -1;
 
   if (c === null || isNaN(c)) {
     out.innerHTML = '<p class="note">填上引用数就能看到结果。</p>';
+    out2.innerHTML = '';
+    gate.hidden = true;
   } else {
     const cb = below(qc, c);
     me = bandIndex(edges, c);
     const b = bands[me];
     let h = '';
-    if (locked) h += '<div class="tile wide lockt" style="margin-bottom:12px"><p class="lab">目前显示的是全部专业的结果</p><p class="lockmsg">在上面填邮箱，解锁「' + FN[fld] + '」专业内的排位。</p></div>';
     if (fallback) h += '<p class="callout" style="margin:0 0 12px">' + (cat === 'B' ? 'EB-1B 一共只有 89 个批准案例，不分专业，' : FN[fld] + '的 ' + CATNAME[cat] + ' 批准案例不到 30 个，分不出来，') + '下面按全部专业算。</p>';
     h += '<div class="tiles">';
     h += '<div class="tile' + (p === null ? ' wide' : '') + '"><p class="lab">批下来的 ' + who + ' 里，引用比你少的占</p>'
@@ -235,8 +239,18 @@ function render(){
     h += '<div class="tile wide"><p class="lab">按引用数排，你在批准案例里的位置</p>'
        + '<div class="meter" role="img" aria-label="引用数百分位约 ' + Math.round(cb) + '"><i style="width:' + Math.max(1.5, Math.min(100, cb)).toFixed(1) + '%"></i></div>'
        + '<div class="meterlab"><span>引用最少</span><span>中位数 ' + fmt(med(qc)) + '</span><span>引用最多</span></div></div>';
+    h += '</div>';
+    out.innerHTML = h;
+
+    gate.hidden = !locked;
+    if (locked) {
+      $('gt1').textContent = '想看你在「' + FN[fld] + '」里排第几？';
+      $('gt2').textContent = '这个专业批下来的 ' + CATNAME[cat] + ' 有 ' + fmt(avail.n) + ' 个，引用中位数 ' + fmt(med(avail.c)) + '，全部专业是 ' + fmt(med(D.q[k + 'c'])) + '。';
+    }
+
+    let h2 = '<div class="tiles">';
     if (fd) {
-      h += '<div class="tile wide"><p class="lab">批下来的 ' + who + '</p>'
+      h2 += '<div class="tile wide"><p class="lab">批下来的 ' + who + '</p>'
          + '<div class="facts num">'
          + '<div><b>' + fmt(fd.n) + ' 个</b><span>引用中位数 ' + fmt(med(qc)) + '，文章 ' + med(qp) + ' 篇</span></div>'
          + '<div><b>' + fd.rfe + '%</b><span>是 RFE 后才批的</span></div>'
@@ -246,7 +260,7 @@ function render(){
          + (fd.n < 60 ? '<p class="sub">这个专业只有 ' + fd.n + ' 个案例，比例只能当参考。</p>' : '')
          + '</div>';
     } else {
-      h += '<div class="tile wide"><p class="lab">和你同一档（引用 ' + bandLabel(edges, me) + '）批下来的 ' + who + '</p>'
+      h2 += '<div class="tile wide"><p class="lab">和你同一档（引用 ' + bandLabel(edges, me) + '）批下来的 ' + who + '</p>'
          + '<div class="facts num">'
          + '<div><b>' + fmt(b[0]) + ' 个</b><span>占全部的 ' + Math.round(100 * b[0] / total) + '%</span></div>'
          + '<div><b>' + b[1] + '%</b><span>是 RFE 后才批的</span></div>'
@@ -256,9 +270,9 @@ function render(){
          + (b[0] < 30 ? '<p class="sub">这一档只有 ' + b[0] + ' 个案例，比例只能当参考。</p>' : '')
          + '</div>';
     }
-    h += '</div>';
-    h += '<p class="callout"><b>这里只有批下来的案例。</b>它告诉你批准的人大概是什么水平，不代表通过率。引用少也有人批，引用多也有人收 RFE，案子怎么论证同样重要。</p>';
-    out.innerHTML = h;
+    h2 += '</div>';
+    h2 += '<p class="callout"><b>这里只有批下来的案例。</b>它告诉你批准的人大概是什么水平，不代表通过率。引用少也有人批，引用多也有人收 RFE，案子怎么论证同样重要。</p>';
+    out2.innerHTML = h2;
   }
   const chartWho = CATNAME[cat] + '（全部专业）';
   drawChart(k, cat, me, chartWho, p);
